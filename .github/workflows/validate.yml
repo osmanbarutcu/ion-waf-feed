@@ -1,0 +1,26 @@
+name: Feed doğrulama
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2 # sürüm geri alma denetimi HEAD~1 ister
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Feed şeması, desenler, yanlış pozitif ve imza
+        env:
+          # Repo değişkeni (Settings > Variables). Genel anahtardır, gizli değildir.
+          # Boşsa imza yalnız biçim olarak denetlenir ve çıktıda UYARI görünür.
+          ION_CVE_FEED_PUBKEY: ${{ vars.ION_CVE_FEED_PUBKEY }}
+        run: node scripts/validate.js

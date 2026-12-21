@@ -1,0 +1,22 @@
+# Temiz istek örnekleri. Etkin hiçbir kural bunlarla eşleşmemeli.
+# Her satır tek bir hedef değeridir (yol, sorgu, başlık veya gövde parçası).
+/
+/index.html
+/api/v1/users?page=2&limit=50
+/static/js/app.min.js
+/images/logo.png
+/login?next=/dashboard
+/search?q=hello+world
+/products/42/reviews
+/wp-content/uploads/2026/12/photo.jpg
+/docs/getting-started#install
+/api/items?sort=name&order=asc
+q=select+a+good+laptop
+name=Ali+Veli&city=Ankara
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36
+Accept-Language: tr-TR,tr;q=0.9,en;q=0.8
+/blog/2026/12/java-runtime-tips
+/forum/topic?title=How+to+use+${HOME}+in+bash
+/status/health
+/download/report-2026.pdf
+{"user":"demo","note":"price is 5 dollars"}
