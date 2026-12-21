@@ -39,12 +39,13 @@ function readJson(p) {
   try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { fail(`${path.basename(p)} okunamadı: ${e.message}`); return null; }
 }
 
-function previousVersion() {
+// Önceki commit'teki feed. İçerik değişmediyse (ör. yalnız README commit'i) sürüm denetimi atlanır.
+function previousFeed() {
   try {
     const rel = path.relative(ROOT, feedPath);
     const old = execFileSync('git', ['show', `HEAD~1:${rel}`], { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString();
-    return Number(JSON.parse(old).version) || 0;
-  } catch { return 0; }
+    return { text: old, version: Number(JSON.parse(old).version) || 0 };
+  } catch { return { text: '', version: 0 }; }
 }
 
 function checkSignature() {
@@ -100,8 +101,9 @@ const feed = readJson(feedPath);
 if (feed) {
   if (!Number.isInteger(feed.version) || feed.version < 1) fail('version pozitif tam sayı olmalı.');
   else {
-    const prev = previousVersion();
-    if (prev && feed.version <= prev) fail(`version ${feed.version}, önceki sürüm ${prev} değerinden büyük olmalı (geri alma koruması).`);
+    const prev = previousFeed();
+    const changed = prev.text !== '' && prev.text !== fs.readFileSync(feedPath, 'utf8');
+    if (changed && feed.version <= prev.version) fail(`İçerik değişti ama version ${feed.version}, önceki sürüm ${prev.version} değerinden büyük değil (geri alma koruması).`);
   }
   if (!Array.isArray(feed.entries) || feed.entries.length === 0) fail('entries dolu dizi olmalı.');
   else {
